@@ -1,83 +1,164 @@
 <p align="center"><img src="images/avenger-logo.gif" alt="Avenger" width="468"></p>
 
-# Avenger Desktop — Web Demo
+# Avenger Desktop
 
 ## 🌐 Website: [claudemods.co.uk](https://claudemods.co.uk)
 
 **The taskbar, all apps, the compositor, the login screen and the lock screen are built in house.**
 
 > ## 🚧 Work in progress — not released
-> This is a **demo of features that can be implemented**. Avenger Desktop is **not released yet**. The demo changes often, and some things in it are simulated or not yet in the real desktop.
+> Avenger Desktop is still being built. There is **no release yet**. Some features are unfinished or untested, things change daily, and you should not rely on it on a machine you care about.
+> Current version: **0.1.0 (development build, pre-launch)**.
 
-Try Avenger Desktop in your browser with nothing to install. Log in and explore the taskbar, Start menu, apps, wallpapers, sounds and music.
+Avenger Desktop is a Windows 11-style Linux desktop for gamers and power users on **Arch Linux and CachyOS**, with its own Wayland compositor, a floating taskbar, animated wallpapers and a full set of built-in apps. X11 apps run through XWayland. The interface is Qt Quick (QML) with a C++26 back end.
 
-![The Avenger login screen](images/login.jpg)
-
-*The Avenger login screen.*
-
-## Getting started
-
-1. Open the demo from [claudemods.co.uk](https://claudemods.co.uk).
-2. On the login screen, click **Click to log in** as *Avenger*.
-3. The desktop appears and the music starts.
-
-![The demo desktop with its wallpaper and taskbar](images/desktop.gif)
+![Avenger Desktop with the Avenger wallpaper and taskbar](images/desktop.gif)
 
 ## The taskbar
 
-![The demo taskbar](images/taskbar.jpg)
+![The floating taskbar with its cyan icons and edge](images/taskbar.png)
 
-Start, Files, Overview, System Monitor, Updates, Music, Clipboard, Volume, Brightness, Wi-Fi and Bluetooth, Battery, Clock, Notifications and Show desktop, with cyan icons and edge.
+A floating, gradient taskbar with cyan (`#00ffff`) icons and edge. From left to right:
 
-## Music
+- **Start** – the app menu
+- **Files** – the file manager
+- **Overview** – every open window at once
+- **System Monitor**
+- **Updates** – see and install system updates
+- **Music** – what is playing, plus Spotify and YouTube Music
+- **Clipboard** – history of what you copied
+- **Volume** – up to 150%, devices, per-app volume, equaliser
+- **Brightness** – with Night Light and Game Mode
+- **Wi-Fi and Bluetooth** – networks and devices in one pop-up
+- **Battery** – power profiles, health and charge limit
+- **Clock and calendar**
+- **Notifications** – history and Do Not Disturb
+- **Show desktop**
 
-![The music widget playing a song](images/music.jpg)
+You can put it at the bottom, top, left or right.
 
-- Six songs play after you log in, on repeat
-- Each plays for 40 seconds, or switch on **Play full songs**
-- Play, pause, skip, volume and a song list, with the video in the widget
-- The music dips while a system sound plays
+## Start menu
 
-## What you can try
+![The Start menu with Avenger's apps](images/start-menu.png)
 
-- **Start menu** with search and all the apps
-- **Overview** of open windows, with previews; click anywhere to go back
-- **Windows** you can move, resize, snap, minimise and close
-- **Voice typing** – a microphone button in the apps and next to the Start menu search (needs a browser with speech recognition, and microphone permission)
-- **Files** – Home, Desktop and more, with a *Select app* picker for opening files
-- **Settings** – colours, wallpapers including the CachyOS collection, mouse pointer size and colour, and more
-- **Notifications and system sounds**
-- **Welcome** app with a *What's new* page
-- **Login screen**, **lock screen** and power menu
-- A version note in the corner with your local date and time
+Search, pinned apps you can drag into any order, all apps, lock and power buttons. Flatpak, AppImage and other installed apps appear here too.
 
-## Apps in the demo
+## Wallpapers and colours
 
-Files, Browser, Settings, Store, Terminal, Editor, System Monitor, Recovery, Firewall, VNC Viewer, Calculator, Paint, Player, Tube, Burner, Link, Wiki, Welcome and many more.
+![The wallpaper page in Settings](images/wallpapers.png)
 
-## What is simulated
+- The animated **Avenger** wallpaper and the Avenger collection
+- **CachyOS wallpapers**, when the `cachyos-wallpapers` package is installed
+- Your own pictures and GIFs
+- Fill, Fit, Stretch, Centre or Tile, with a zoom slider
+- Delete pictures you don't want
+- Several colour schemes, or your own background, text and accent colours
 
-The demo is a web page, so it can't touch your real computer. Wi-Fi, Bluetooth, updates, software installs, disks and similar are examples only.
+## Desktop features
 
-## Running it yourself
+- **Overview** with window previews, search, virtual desktops, click anywhere to go back, and ✕ to force close
+- **Full screen** apps cover the taskbar
+- **Several monitors**, each with its own taskbar
+- **Desktop icons** and a right-click menu
+- **Notifications** with pop-ups, history and Do Not Disturb
+- **System sounds** for login, notifications, errors and more, with music turned down while they play
+- **Performance overlay** – CPU, GPU, RAM, temperatures and frame rate over games
+- **Game Mode** – effects off and tearing allowed for lower latency
+- **Power and battery** – power profiles, sleep blocking, charge limit
+- **Adjustable mouse pointer** size and colour
+- **Voice typing**
+- **Login screen** and **lock screen**
+- **First-boot setup**, then a Welcome app with a *What's new* page
+- **Boot time notification** at sign-in
+- **HDR** (experimental)
 
-Unzip the demo, then on Linux:
+## Apps
+
+### Files and storage
+| App | What it does |
+|---|---|
+| Files | Tabs, split view, search and trash. Reads ext4, NTFS, exFAT and FAT32. Disk usage, duplicate finder, cleaner, SFTP/FTP/WebDAV transfers, file hashes and an assistant |
+| Archive | Create, open and extract archives |
+| Viewer | Pictures: zoom, rotate, slideshow, adjustments |
+| Shot | Screenshots with mark-up |
+| Image Writer | Write ISO images to USB drives |
+| Partitions | Plan and apply partition changes |
+| Downloads and Torrent | Downloads and torrents in one list |
+
+### Internet and people
+| App | What it does |
+|---|---|
+| Browser | Tabs, bookmarks, history, downloads, private windows, tracker blocking |
+| Mail | Folders, compose, reply, forward |
+| Chat | IRC client |
+| Remote and VNC | Connect to other computers over RDP, VNC and SSH |
+| Link | Connect an Android phone |
+| Tube | Search, play and download online video and music |
+| DNS and Firewall | Encrypted DNS and firewall rules |
+
+### Media and creativity
+| App | What it does |
+|---|---|
+| Player | Music and video, with its own FFmpeg-based engine |
+| Mixer | Per-app volume and a 10-band equaliser |
+| Recorder | Record your voice or screen |
+| Camera | Photos and video from a webcam |
+| Scan | Scan to images or multi-page PDF |
+| Burner | Make and burn discs |
+| Paint | Layers, brushes, shapes and filters |
+
+### Everyday tools
+| App | What it does |
+|---|---|
+| Editor, Source and Write | Code and text editing, project search, Git, PDF tabs |
+| Calculator | Simple, science, statistics and number bases |
+| Clock, Stopwatch and Alarm | World clocks, timers and alarms |
+| Notes and Sticky Notes | Notes on the desktop |
+| Hub | Calendar, contacts, tasks and notes |
+| Keys and Keyring | Two-factor codes, QR codes, OpenPGP |
+| Ruler, Magnifier and Mouse | Screen and pointer tools |
+
+### System
+| App | What it does |
+|---|---|
+| Settings | Every setting in one searchable place |
+| Store | Install, update and remove software: pacman, AUR, Flatpak, AppImage |
+| Terminal | Tabs, split panes, find |
+| System Monitor | CPU, memory, disk, network, processes |
+| Logs | Read the system journal |
+| Boot | BIOS time and boot history |
+| Machines | Virtual machines with QEMU/KVM |
+| Emulator | Run Windows programs and games with Proton |
+| Android | Android apps |
+| Mirrors and Kernels | Fastest mirrors, kernels and schedulers |
+| Recovery | System recovery tools |
+| Wiki | Help for every app and feature |
+
+## Building
+
+For developers only, while this is unreleased. Needs Arch or CachyOS, Qt 6.8 or newer and GCC 16.
 
 ```bash
-cd avenger-desktop-demo
-./start-demo.sh
+cd avenger-desktop-src
+sh tools/install-deps.sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
 ```
 
-It opens at <http://localhost:8765>. Don't open `index.html` straight from your files, because YouTube won't play music that way.
+To try the shell in an ordinary window:
 
-On a web server, upload the folder as it is.
+```bash
+./build/avenger-shell --demo
+```
 
-## Feedback
+Some internal names still say `claude`; the rename to Avenger is not finished.
 
-- Discord: <https://discord.gg/xUxYy7GKFB>
+## Report issues and get involved
+
+- Discord: <https://discord.gg/ScWVkBkGcX>
 - GitHub: <https://github.com/claudemods>
 - Website: <https://claudemods.co.uk>
 
 ---
 
-*This is a demo of a work in progress. Avenger Desktop has not been released.*
+*Avenger Desktop is a work in progress and has not been released.*
