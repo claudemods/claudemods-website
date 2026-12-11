@@ -9,7 +9,7 @@
 
 Try Avenger Desktop in your browser with nothing to install. Log in and explore the taskbar, Start menu, apps, wallpapers, sounds and music.
 
-![The demo desktop with its wallpaper and taskbar](images/desktop.jpg)
+![The login screen](images/login.jpg)
 
 ## Getting started
 
@@ -17,7 +17,7 @@ Try Avenger Desktop in your browser with nothing to install. Log in and explore 
 2. On the login screen, click **Click to log in** as *Avenger*.
 3. The desktop appears and the music starts.
 
-![The login screen](images/login.jpg)
+![The demo desktop with its wallpaper and taskbar](images/desktop.gif)
 
 ## The taskbar
 
