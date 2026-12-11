@@ -4,12 +4,16 @@
 
 ## 🌐 Website: [claudemods.co.uk](https://claudemods.co.uk)
 
+**The taskbar, all apps, the compositor, the login screen and the lock screen are built in house.**
+
 > ## 🚧 Work in progress — not released
 > This is a **demo of features that can be implemented**. Avenger Desktop is **not released yet**. The demo changes often, and some things in it are simulated or not yet in the real desktop.
 
 Try Avenger Desktop in your browser with nothing to install. Log in and explore the taskbar, Start menu, apps, wallpapers, sounds and music.
 
-![The login screen](images/login.jpg)
+![The Avenger login screen](images/login.jpg)
+
+*The Avenger login screen.*
 
 ## Getting started
 
@@ -44,7 +48,7 @@ Start, Files, Overview, System Monitor, Updates, Music, Clipboard, Volume, Brigh
 - **Settings** – colours, wallpapers including the CachyOS collection, mouse pointer size and colour, and more
 - **Notifications and system sounds**
 - **Welcome** app with a *What's new* page
-- **Lock screen** and power menu
+- **Login screen**, **lock screen** and power menu
 - A version note in the corner with your local date and time
 
 ## Apps in the demo
