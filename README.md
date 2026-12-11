@@ -1,4 +1,8 @@
+<p align="center"><img src="images/avenger-logo.gif" alt="Avenger" width="468"></p>
+
 # Avenger Desktop — Web Demo
+
+## 🌐 Website: [claudemods.co.uk](https://claudemods.co.uk)
 
 > ## 🚧 Work in progress — not released
 > This is a **demo of features that can be implemented**. Avenger Desktop is **not released yet**. The demo changes often, and some things in it are simulated or not yet in the real desktop.
@@ -9,7 +13,7 @@ Try Avenger Desktop in your browser with nothing to install. Log in and explore 
 
 ## Getting started
 
-1. Open the demo page.
+1. Open the demo from [claudemods.co.uk](https://claudemods.co.uk).
 2. On the login screen, click **Click to log in** as *Avenger*.
 3. The desktop appears and the music starts.
 
@@ -45,7 +49,7 @@ Start, Files, Overview, System Monitor, Updates, Music, Clipboard, Volume, Brigh
 
 ## Apps in the demo
 
-Files, Browser, Settings, Store, Terminal, Editor, System Monitor, Calculator, Paint, Player, Tube, Burner, Link, Wiki, Welcome and many more.
+Files, Browser, Settings, Store, Terminal, Editor, System Monitor, Recovery, Firewall, VNC Viewer, Calculator, Paint, Player, Tube, Burner, Link, Wiki, Welcome and many more.
 
 ## What is simulated
 
