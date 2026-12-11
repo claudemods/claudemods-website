@@ -12,7 +12,10 @@ const css=`
 #panel .pb,#panel .clock,#panel .clock *{color:#00ffff!important}#panel .pb svg{color:#00ffff}#panel .pb,#panel .clock,#panel .clock *{text-shadow:none!important;opacity:1}#panel .pb>span:first-child,#panel .mi{filter:none}
 #panel .pb:hover{background:rgba(0,255,255,.3)!important}#panel .pb.act{background:rgba(0,255,255,.3)!important}#panel .sep{background:rgba(0,255,255,.55)!important}
 #panel .sd{border-color:#00ffff!important}
-.pop,#pp,#ctx,.toast,#launcher>div,#ov .oq,.tipbox,#tt{background:var(--veil),var(--grad)!important;color:#fff!important;border:1px solid var(--cy)!important}
+.pop,#pp,#ctx,.toast,#launcher>div,#ov .oq,.tipbox,#tt{background:var(--veil),var(--grad)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important}
+/* the app menu has no outlines */
+#launcher,#launcher *,#pwask{outline:0!important}
+#launcher.pop,#launcher #qwrap,#launcher #q,#launcher #q:focus,#launcher .lh,#launcher #lall,#launcher #grid,#launcher .lf,#pwask{border:0!important}
 #pp *,#ctx *,.toast *{color:inherit}#pp .btn.s{background:rgba(255,255,255,.18)!important;color:#fff!important}#pp small,#pp .li small{color:rgba(255,255,255,.8)!important}
 /* notifications wear the taskbar's look: #00ffff edge and writing, no shadow on the letters */
 .toast,#pp[data-id="notif"],.upc{background:var(--veil),var(--grad)!important;border:2px solid #00ffff!important}
