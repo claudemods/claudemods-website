@@ -129,7 +129,7 @@ const _snd=POP.sound;
 POP.sound=pp=>{const spk=el('div'),mic=el('div',{style:'display:none'});let tab=0;
   const tabs=el('div',{style:'display:flex;gap:6px;margin:4px 0 8px'});
   const paint=()=>{tabs.innerHTML='';['Speakers','Microphone'].forEach((n,i)=>tabs.append(el('button',{class:'btn s',style:`flex:1;position:relative;${tab===i?'outline:2px solid #fff':''}`,onclick:()=>{tab=i;spk.style.display=i?'none':'';mic.style.display=i?'':'none';paint()}},[n,i===1?el('span',{class:'mk '+(micMuted()?'no':'ok'),style:'position:absolute;right:6px;top:5px'},micMuted()?'✕':'✓'):''].filter(Boolean)))) };paint();
-  _snd(spk);pp.prepend(tabs);pp.append(spk,mic);
+  _snd(spk);spk.style.width='';pp.style.width=Math.min(390,innerWidth-16)+'px';pp.prepend(tabs);pp.append(spk,mic);   /* the box is as wide as what is in it */
   const draw=()=>{mic.innerHTML='';const m=micMuted();
     mic.append(el('div',{style:`display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:${m?'rgba(229,72,77,.35)':'rgba(47,191,113,.35)'};border:1px solid ${m?'#e5484d':'#2fbf71'};cursor:pointer;margin-bottom:8px`,onclick:()=>{setMic(!micMuted());draw();paint()}},[el('b',{style:'font-size:18px'},m?'✕':'✓'),el('b',{},m?'Muted: not listening':'Listening')]),
       el('div',{class:'row'},[el('label',{},'🎙'),el('input',{type:'range',min:0,max:100,value:S.micVol??80,oninput:e=>{S.micVol=+e.target.value;save()}})]),
@@ -215,3 +215,15 @@ applyVars();renderPanel();
 {const fix=w=>{if(w.nodeType!==1||!w.classList.contains('win'))return;const t=parseFloat(w.style.top);if(!isNaN(t)&&t<26&&!w.classList.contains('max'))w.style.top='26px'};
  new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(fix);if(m.type==='attributes')fix(m.target)})).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']})}
 })();
+
+/* ---- every widget shows all of itself: use the height the screen has, and shrink it a little if it is still too tall ---- */
+{const pp=document.querySelector('#pp');let waiting=0;
+const fit=()=>{waiting=0;if(!pp.classList.contains('show'))return;
+  const side=document.body.dataset.tb||'bottom',p=document.querySelector('#panel').getBoundingClientRect();
+  const room=side==='bottom'?innerHeight-76-30:side==='top'?innerHeight-p.bottom-16:innerHeight-38;
+  const tall=pp.scrollHeight+pp.offsetHeight-pp.clientHeight,z=Math.max(.7,Math.min(1,room/tall));
+  pp.style.maxHeight=Math.floor(room/z)+'px';pp.style.scale=z<1?z:'';pp.style.transformOrigin=side==='top'?'top center':side==='left'?'center left':side==='right'?'center right':'bottom center';
+  if(side==='left'||side==='right')pp.style.top=Math.max(30,Math.min(parseFloat(pp.style.top)||30,innerHeight-pp.offsetHeight-8))+'px'};
+const soon=()=>{if(!waiting)waiting=requestAnimationFrame(fit)};
+new MutationObserver(soon).observe(pp,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+addEventListener('resize',soon)}
