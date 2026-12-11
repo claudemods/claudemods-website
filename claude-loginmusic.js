@@ -74,6 +74,8 @@ function tick(){
 setInterval(tick,500);setInterval(place,100);
 
 const Music=window.DemoMusic={
+  song(){return SONGS[at]},
+  playing(){return playing()},
   info(){return ready?{state:p.getPlayerState(),volume:p.getVolume(),time:Math.round(p.getCurrentTime()),song:at+1}:null},
   next(){go(at+1)},
   play(n){go(n-1)},
