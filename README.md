@@ -1,159 +1,115 @@
 <p align="center"><img src="images/avenger-logo.gif" alt="Avenger" width="468"></p>
 
-# Avenger Desktop
+# Avenger Desktop — Web Demo
 
 ## 🌐 Website: [claudemods.co.uk](https://claudemods.co.uk)
 
-**The taskbar, all apps, the compositor, the login screen and the lock screen are built in house.**
+**The taskbar, all apps, the compositor, the login screen and the lock screen are built in house. Avenger Desktop is for Arch Linux, CachyOS and Fedora and runs on its own avenger-linux kernel (written entirely in C++26 with contracts, built with PGO and LTO profiles).**
 
 > ## 🚧 Work in progress — not released
-> Avenger Desktop is still being built. There is **no release yet**. Some features are unfinished or untested, things change daily, and you should not rely on it on a machine you care about.
-> Current version: **0.1.0 (development build, pre-launch)**.
+> This is a **demo of features that can be implemented**. Avenger Desktop is **not released yet**. The demo changes often, and some things in it are simulated or not yet in the real desktop.
 
-Avenger Desktop is a Windows 11-style Linux desktop for gamers and power users on **Arch Linux and CachyOS and Fedora**, with its own Wayland compositor, a floating taskbar, animated wallpapers and a full set of built-in apps. X11 apps run through XWayland. The interface is Qt Quick (QML) with a C++26 back end.
+Try Avenger Desktop in your browser with nothing to install. Log in and explore the taskbar, Start menu, apps, wallpapers, sounds and music.
 
-![Avenger Desktop with the Avenger wallpaper and taskbar](images/desktop.gif)
+## The Avenger kernel
+
+The boot menu starts **Avenger Linux**: the custom **avenger-linux** kernel, written entirely in **C++26**, using **contracts**, and built with **PGO** and **LTO** profiles.
+
+## The boot
+
+The demo starts like a real machine: the **Limine boot menu** with the Avenger picture and the taskbar colours, with the **Avenger Linux** entry, then the **Plymouth** splash (the glowing slider), then the login screen. Press **Esc** during the splash for the boot log. **Skip boot ›** (bottom right) jumps straight to the login screen.
+
+![The Avenger Limine boot menu](images/boot-menu-clean.jpg)
+
+The desktop uses the same picture and colours: the Limine theme in `data/limine/` themes an existing Limine setup and never changes your bootloader without asking.
+
+![The Avenger Plymouth splash](images/plymouth.jpg)
+
+*The Plymouth splash.*
+
+![The Avenger login screen](images/login.jpg)
+
+*The Avenger login screen.*
+
+## Getting started
+
+1. Open the demo from [claudemods.co.uk](https://claudemods.co.uk).
+2. On the login screen, click **Click to log in** as *Avenger* (the demo has no password).
+3. The desktop appears and the music starts.
+
+![The demo desktop with its wallpaper and taskbar](images/desktop.jpg)
+
+![Avenger Sound Studio](images/soundstudio.jpg)
+*Avenger Sound Studio, laid out like FxSound.*
 
 ## The taskbar
 
-![The floating taskbar with its cyan icons and edge](images/taskbar.png)
+![The demo taskbar](images/taskbar.jpg)
 
-A floating, gradient taskbar with cyan (`#00ffff`) icons and edge. From left to right:
+Start, Files, Overview, System Monitor, Updates, Music, Clipboard, Volume, Brightness, Wi-Fi and Bluetooth, Battery, Clock, Notifications and Show desktop, with cyan icons and edge.
 
-- **Start** – the app menu
-- **Files** – the file manager
-- **Overview** – every open window at once
-- **System Monitor**
-- **Updates** – see and install system updates
-- **Music** – what is playing, plus Spotify and YouTube Music
-- **Clipboard** – history of what you copied
-- **Volume** – up to 150%, devices, per-app volume, equaliser
-- **Brightness** – with Night Light and Game Mode
-- **Wi-Fi and Bluetooth** – networks and devices in one pop-up
-- **Battery** – power profiles, health and charge limit
-- **Clock and calendar**
-- **Notifications** – history and Do Not Disturb
-- **Show desktop**
+## Music
 
-You can put it at the bottom, top, left or right.
+![The music widget playing a song](images/music.jpg)
 
-## Start menu
+- Six songs play after you log in, on repeat
+- Each plays for 40 seconds, or switch on **Play full songs**
+- Play, pause, skip, volume and a song list, with the video in the widget
+- The music dips while a system sound plays
 
-![The Start menu with Avenger's apps](images/start-menu.png)
+## What you can try
 
-Search, pinned apps you can drag into any order, all apps, lock and power buttons. Flatpak, AppImage and other installed apps appear here too.
+- **A whole machine in a tab:** the demo starts with the boot menu, then the Avenger Plymouth animation (press **Esc** to see the boot log, like the real boot), then the login screen
 
-## Wallpapers and colours
+- **Start menu** with search and all the apps. Type, move with the **arrow keys** and press **Enter** to open the highlighted app
+- **Overview** of open windows, with previews; click anywhere to go back
+- **Windows** you can move, resize, snap, minimise and close
+- **Voice typing** – a microphone button in the apps and next to the Start menu search (needs a browser with speech recognition, and microphone permission)
+- **Files** – Home, Desktop and more, with a *Select app* picker for opening files, a Files settings page, and a disk tool with Sunburst, Tree, Map and Largest files views
+- **Settings** – colours, wallpapers including the CachyOS collection, mouse pointer size and colour, and more
+- **Volume pop-up → Microphone** shows a live **level bar** like OBS (-60 to 0 dB, green / yellow / red, peak marker). It uses your real microphone if you allow it, otherwise a demo signal
+- **Clipboard** keeps text and **real pictures**: copy or paste an image and it appears as a preview
+- **Notifications and system sounds**, including volume, **charger plugged in / pulled out** and the other event sounds
+- A **microphone icon at the end of text fields** starts voice typing
+- **Setup** – the one-time setup as its own app with the Avenger lettering (Colours, Wallpaper, Taskbar, Sound, Power, Apps & updates, Finish). *Avenger (default)* is the first colour scheme, and Wallpaper is its own page with big pictures. Finish opens **Welcome**
 
-![The wallpaper page in Settings](images/wallpapers.png)
+![Avenger Setup](images/setup-welcome.jpg)
 
-- The animated **Avenger** wallpaper and the Avenger collection
-- **CachyOS wallpapers**, when the `cachyos-wallpapers` package is installed
-- Your own pictures and GIFs
-- Fill, Fit, Stretch, Centre or Tile, with a zoom slider
-- Delete pictures you don't want
-- Several colour schemes, or your own background, text and accent colours
+![The Wallpaper page of Avenger Setup](images/setup-pictures.jpg)
 
-## Desktop features
+- **Welcome** – a tour with a *What's new* page; it has no setup in it
+- **Wi-Fi widget → Speed test** – download, upload, ping and jitter (simulated in the demo; the desktop measures them for real, natively, with no web page)
 
-- **Overview** with window previews, search, virtual desktops, click anywhere to go back, and ✕ to force close
-- **Full screen** apps cover the taskbar
-- **Several monitors**, each with its own taskbar
-- **Desktop icons** and a right-click menu
-- **Notifications** with pop-ups, history and Do Not Disturb
-- **System sounds** for login, notifications, errors and more, with music turned down while they play
-- **Performance overlay** – CPU, GPU, RAM, temperatures and frame rate over games
-- **Game Mode** – effects off and tearing allowed for lower latency
-- **Power and battery** – power profiles, sleep blocking, charge limit
-- **Adjustable mouse pointer** size and colour
-- **Voice typing**
-- **Login screen** and **lock screen**
-- **First-boot setup**, then a Welcome app with a *What's new* page
-- **Boot time notification** at sign-in
-- **HDR** (experimental)
+![The speed test in the Wi-Fi widget](images/speedtest-wifi.jpg)
 
-## Apps
+- **Login screen** (no password in the demo: click *Click to log in*), **lock screen** and power menu
+- A version note in the corner with your local date
 
-### Files and storage
-| App | What it does |
-|---|---|
-| Files | Tabs, split view, search and trash. Reads ext4, NTFS, exFAT and FAT32. Disk usage, duplicate finder, cleaner, SFTP/FTP/WebDAV transfers, file hashes and an assistant |
-| Archive | Create, open and extract archives |
-| Viewer | Pictures: zoom, rotate, slideshow, adjustments |
-| Shot | Screenshots with mark-up |
-| Image Writer | Write ISO images to USB drives |
-| Partitions | Plan and apply partition changes |
-| Downloads and Torrent | Downloads and torrents in one list |
+## Apps in the demo
 
-### Internet and people
-| App | What it does |
-|---|---|
-| Browser | Tabs, bookmarks, history, downloads, private windows, tracker blocking |
-| Mail | Folders, compose, reply, forward |
-| Chat | IRC client |
-| Remote and VNC | Connect to other computers over RDP, VNC and SSH |
-| Link | Connect an Android phone |
-| Tube | Search, play and download online video and music |
-| DNS and Firewall | Encrypted DNS and firewall rules |
+Files, Browser, Settings, Store, Terminal, Editor, System Monitor, Recovery, Firewall, VNC Viewer, Calculator, Paint, Player, Tube, Burner, Link, Wiki, Welcome and many more.
 
-### Media and creativity
-| App | What it does |
-|---|---|
-| Player | Music and video, with its own FFmpeg-based engine |
-| Mixer | Per-app volume and a 10-band equaliser |
-| Recorder | Record your voice or screen |
-| Camera | Photos and video from a webcam |
-| Scan | Scan to images or multi-page PDF |
-| Burner | Make and burn discs |
-| Paint | Layers, brushes, shapes and filters |
+## What is simulated
 
-### Everyday tools
-| App | What it does |
-|---|---|
-| Editor, Source and Write | Code and text editing, project search, Git, PDF tabs |
-| Calculator | Simple, science, statistics and number bases |
-| Clock, Stopwatch and Alarm | World clocks, timers and alarms |
-| Notes and Sticky Notes | Notes on the desktop |
-| Hub | Calendar, contacts, tasks and notes |
-| Keys and Keyring | Two-factor codes, QR codes, OpenPGP |
-| Ruler, Magnifier and Mouse | Screen and pointer tools |
+The **Mixer** is one window with no tabs: the left panel has the overall volume, a slider and Mute for every app, the outputs (**Avenger** first) and the microphone, and the **Sound Studio** fills the rest (FxSound-style: presets and output drop-downs, a live visualiser, effect sliders and the equaliser; the Volume pop-up only has the volume slider, the output device and a link to it) uses a real Web Audio chain in FxSound's order: 10-band EQ, Clarity, Ambience, Surround, Master Gain and Balance, Bass Boost and Dynamic Boost. It processes the Player and the Mixer's test sound. The desktop routes every app through PipeWire; Clarity, Ambience and Dynamic Boost are approximations of FxSound's in both.
 
-### System
-| App | What it does |
-|---|---|
-| Settings | Every setting in one searchable place |
-| Store | Install, update and remove software: pacman, AUR, Flatpak, AppImage |
-| Terminal | Tabs, split panes, find |
-| System Monitor | CPU, memory, disk, network, processes |
-| Logs | Read the system journal |
-| Boot | BIOS time and boot history |
-| Machines | Virtual machines with QEMU/KVM |
-| Emulator | Run Windows programs and games with Proton |
-| Android | Android apps |
-| Mirrors and Kernels | Fastest mirrors, kernels and schedulers |
-| Recovery | System recovery tools |
-| Wiki | Help for every app and feature |
 
-## Building
+The demo is a web page, so it can't touch your real computer. Wi-Fi, Bluetooth, updates, software installs, disks and similar are examples only.
 
-For developers only, while this is unreleased. Needs Arch or CachyOS, Qt 6.8 or newer and GCC 16.
+## Running it yourself
+
+Unzip the demo, then on Linux:
 
 ```bash
-cd avenger-desktop-src
-sh tools/install-deps.sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
+cd avenger-desktop-demo
+python3 -m http.server 8765
 ```
 
-To try the shell in an ordinary window:
+It opens at <http://localhost:8765>. Don't open `index.html` straight from your files, because YouTube won't play music that way.
 
-```bash
-./build/avenger-shell --demo
-```
+On a web server, upload the folder as it is.
 
-Some internal names still say `claude`; the rename to Avenger is not finished.
-
-## Report issues and get involved
+## Feedback
 
 - Discord: <https://discord.gg/ScWVkBkGcX>
 - GitHub: <https://github.com/claudemods>
@@ -161,4 +117,8 @@ Some internal names still say `claude`; the rename to Avenger is not finished.
 
 ---
 
-*Avenger Desktop is a work in progress and has not been released.*
+*This is a demo of a work in progress. Avenger Desktop has not been released.*
+
+## The apps
+
+The apps are the same list, names and order as the desktop's Start menu. Beyond the basics the demo has working versions of several desktop features: **Chat** (networks, nick menu, topic, settings), **Source** (editor commands), **Keyring** (real AES-256 encryption of text and files), **Keys** (one-time codes), **Hub** (real calendar and contact files), **Recorder** (your microphone), **Files settings**, **Paint** filters, and more. Some apps only show a message for actions that need the real system.
