@@ -6,8 +6,10 @@
 
 **The taskbar, all apps, the compositor, the login screen and the lock screen are built in house. Avenger Desktop is for Arch Linux, CachyOS and Fedora and runs on its own avenger-linux kernel (written entirely in C++26 with contracts, built with PGO and LTO profiles).**
 
-> ## 🚧 Work in progress — not released
-> This is a **demo of features that can be implemented**. Avenger Desktop is **not released yet**. The demo changes often, and some things in it are simulated or not yet in the real desktop.
+> ## A demo of Avenger Desktop
+> Try the desktop in your browser. Avenger Desktop is not released yet, and a few things here are simulated.
+>
+> What changed lately: [Patch notes](PATCHNOTES.md).
 
 Try Avenger Desktop in your browser with nothing to install. Log in and explore the taskbar, Start menu, apps, wallpapers, sounds and music.
 
@@ -19,17 +21,15 @@ The boot menu starts **Avenger Linux**: the custom **avenger-linux** kernel, wri
 
 The demo starts like a real machine: the **Limine boot menu** with the Avenger picture and the taskbar colours, with the **Avenger Linux** entry, then the **Plymouth** splash (the glowing slider), then the login screen. Press **Esc** during the splash for the boot log. **Skip boot ›** (bottom right) jumps straight to the login screen.
 
-![The Avenger Limine boot menu](images/boot-menu-clean.jpg)
+![The Avenger boot menu, then the Avenger splash](images/boot.gif)
 
 The desktop uses the same picture and colours: the Limine theme in `data/limine/` themes an existing Limine setup and never changes your bootloader without asking.
 
-![The Avenger Plymouth splash](images/plymouth.jpg)
+The splash: a glowing slider starts on the left, runs to the right, bounces off both sides and returns to the left, then the colour fills the bar all the way to the right.
 
-*The Plymouth splash.*
+![The Avenger login screen, then the sign-in animation](images/login.gif)
 
-![The Avenger login screen](images/login.jpg)
-
-*The Avenger login screen.*
+*The login screen, then the sign-in animation.*
 
 ## Getting started
 
@@ -105,7 +105,7 @@ cd avenger-desktop-demo
 python3 -m http.server 8765
 ```
 
-It opens at <http://localhost:8765>. Don't open `index.html` straight from your files, because YouTube won't play music that way.
+It opens at <http://localhost:8765>. Open it at that address rather than straight from your files, so YouTube music plays.
 
 On a web server, upload the folder as it is.
 
